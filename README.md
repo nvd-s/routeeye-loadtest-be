@@ -1,6 +1,6 @@
 # routeeye-loadtest-be
 
-RouteEye dev dashboard load testing, capacity analysis, and a local visual console for 1–200 concurrent virtual users. Uses Node.js and Grafana k6; no npm dependencies are required.
+RouteEye dev dashboard load testing, capacity analysis, a local visual console for 1–200 concurrent virtual users, and Playwright browser automation. The load tools use Node.js and Grafana k6 without npm dependencies; browser tests use the Playwright dev dependency.
 
 ## Setup
 
@@ -25,6 +25,14 @@ This is an API and SSE workload using one account across virtual sessions. It do
 
 ## Documentation
 
+For a quick browser check, run `npm.cmd run e2e:smoke` (six read-only checks), or double-click `run-smoke-tests-ui.cmd` to select those checks in the visual runner. `npm.cmd run e2e:check` runs the full selection with a five-failure stop and a 15-minute overall limit. `npm.cmd run e2e` and `e2e:ui` still include all 189 tests, including real CRUD writes; they are the full regression suite, not a startup check. Close an older Playwright runner before starting another.
+
+Double-click `run-module-tests.cmd` to execute alerts, schedules, settings, account, navigation, and security checks and open the report. Use `run-module-tests-ui.cmd` for the interactive runner. CLI: `npm.cmd run e2e:modules`. Read [module coverage and known failures](docs/module-automation.md) before using results for a release decision.
+
+Browser automation also lives here under `test/e2e/`. Run `npm ci`, then `npm run e2e:ui` for Playwright's visual test runner. See [Playwright setup and adding modules](docs/playwright-automation.md). Application worktrees stay in their existing sibling folders.
+
+Run `npm run e2e:crud` for vehicle, stop, route, user, and role CRUD tests. These create real isolated dev records and clean them up; see [CRUD behavior and cleanup](docs/crud-automation.md).
+
 - [Complete guide: implementation, monitoring, constraints, and adding modules](docs/load-testing-guide.md)
 - [CLI, workload, thresholds, and results](test/load/README.md)
 - [Original dashboard capacity report](docs/dashboard-load-test-2026-12-14.md)
@@ -32,3 +40,7 @@ This is an API and SSE workload using one account across virtual sessions. It do
 The original report is historical evidence, not a new test run. Raw results and credentials are deliberately excluded from Git. Saved-run verification requires the original local measurements and is not a fresh-clone smoke test.
 
 This repository is a standalone copy of the load-test tools originally developed in the backend worktree. It has its own Git history and no backend application dependencies. The frontend reference worktree is only needed when inspecting or extending workload behavior.
+
+## Grafana Cloud reporting
+
+Optional Grafana Cloud reporting is now available through the console checkbox or `npm.cmd run load:cloud`. See the [account setup and lead demo guide](docs/grafana-cloud-demo.md). API execution and SSE checks stay local; API metrics stream to Grafana. Earlier sections describing local-only results document the original measurements.

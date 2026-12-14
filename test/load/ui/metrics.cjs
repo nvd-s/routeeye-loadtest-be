@@ -24,7 +24,7 @@ function summarize(directory) {
     p95: summary.metrics.http_req_duration?.values['p(95)'] ?? partial?.p95 ?? null,
     cycleP95: summary.metrics.dashboard_cycle_ms?.values['p(95)'] ?? partial?.cycleP95 ?? null,
     activeStreams: s.activeAtEnd, streamErrors: s.errors, failedTargets: failed,
-    counts: run.counts, model: summary.modelVersion || 'calibration',
+    cloud: run.cloud || { enabled: false }, counts: run.counts, model: summary.modelVersion || 'calibration',
     endpoints: Object.entries(summary.metrics).filter(([name]) => /^http_req_duration\{name:/.test(name)).map(([name, m]) => ({
       name: name.match(/name:([^}]+)/)[1], p95: m.values['p(95)'], target: /runtime|trip|overspeed|deviation/.test(name) ? 5000 : 1000,
       pass: Object.values(m.thresholds || {}).every(t => t.ok),

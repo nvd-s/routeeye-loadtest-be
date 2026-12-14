@@ -20,7 +20,7 @@ async function control(action, data = {}) {
 }
 $('run-form').addEventListener('submit', async e => {
   e.preventDefault(); $('start').disabled = true; notice('');
-  try { await control('start', { users: Number($('users').value), seconds: Number($('seconds').value) }); following = true; selected = null; detail = null; await poll(); }
+  try { await control('start', { users: Number($('users').value), seconds: Number($('seconds').value), cloud: $('cloud').checked }); following = true; selected = null; detail = null; await poll(); }
   catch (error) { notice(error.message); $('start').disabled = false; }
 });
 $('stop').addEventListener('click', async () => {
@@ -61,6 +61,10 @@ function render() {
   const run = observingActive ? a : saved;
   const metrics = observingActive ? a.live : detail?.live;
   const status = run?.status || 'neutral';
+  const cloudLink = $('cloud-link');
+  cloudLink.hidden = !run?.cloud?.url;
+  if (run?.cloud?.url) cloudLink.href = run.cloud.url;
+  else cloudLink.removeAttribute('href');
   $('controls').disabled = state.busy;
   $('start').disabled = state.busy || !state.config.credentialsReady || !state.config.k6Ready;
   $('stop').disabled = !a || !['preparing', 'running'].includes(a.status);

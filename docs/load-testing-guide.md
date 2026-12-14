@@ -393,3 +393,7 @@ For each module, produce a report distinguishing **functional validity**, **late
 Before comparing a new run with a previous one, check whether any of these changed: deployment, endpoint sequence, module/model version, user/account distribution, fleet size/history, date range, polling cadence, startup ramp, cache policy, timeout, acceptance thresholds, or generator location.
 
 A faster result after changing the workload or relaxing targets is not evidence that the application itself became faster. Preserve the original measurements and version changed workloads so the reason for any improvement is reviewable.
+
+## Grafana Cloud reporting
+
+Optional Grafana Cloud reporting is now available through the console checkbox or `npm.cmd run load:cloud`. See the [account setup and lead demo guide](grafana-cloud-demo.md). API execution and SSE checks stay local; API metrics stream to Grafana. Earlier sections describing local-only results document the original measurements.

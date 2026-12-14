@@ -5,6 +5,9 @@ const https = require('node:https');
 const { spawn, execFile } = require('node:child_process');
 const { monitorEventLoopDelay } = require('node:perf_hooks');
 const os = require('node:os');
+const { argumentsForRun, preflight, runURL } = require('./cloud.cjs');
+const cloudEnabled = process.argv.includes('--cloud');
+const cloud = { enabled: cloudEnabled, execution: 'local', url: null, sseIncluded: false };
 const root = __dirname;
 const users = Number(process.argv[2] || 1);
 const seconds = Number(process.argv[3] || 65);
@@ -13,6 +16,7 @@ const k6 = process.env.K6_BIN || path.resolve(root, '../../../.tools/k6/k6-v2.4.
 if (!fs.existsSync(k6)) throw new Error('Set K6_BIN to the k6 executable');
 function notify(message) { if (process.connected) process.send(message); }
 async function main() {
+if (cloudEnabled) preflight(k6);
 const lock = path.join(root, '.local/active-run.json');
 fs.mkdirSync(path.dirname(lock), { recursive: true });
 try {
@@ -102,14 +106,21 @@ function connect() {
   requests.push(req);
 }
 for (let i = 0; i < users; i++) connect();
-const child = spawn(k6, ['run', '--quiet', '--out', `json=${path.join(dir, 'metrics.ndjson')}`, path.join(root, 'dashboard.k6.js')], {
-  cwd: root, env: { ...process.env, USERS: String(users), DURATION: `${seconds}s`, SUMMARY_FILE: path.join(dir, 'summary.json') },
+const child = spawn(k6, argumentsForRun({ cloud: cloudEnabled, directory: dir, script: path.join(root, 'dashboard.k6.js') }), {
+  cwd: root, env: { ...process.env, ...(cloudEnabled ? { K6_NO_ARCHIVE_UPLOAD: 'true', ROUTEEYE_CLOUD: '1' } : {}), USERS: String(users), DURATION: `${seconds}s`, SUMMARY_FILE: path.join(dir, 'summary.json') },
   stdio: ['ignore', 'pipe', 'pipe'],
 });
 currentChild = child;
 const log = fs.createWriteStream(path.join(dir, 'k6.log'));
-child.stdout.on('data', chunk => { log.write(chunk); process.stdout.write(chunk); });
-child.stderr.on('data', chunk => { log.write(chunk); process.stderr.write(chunk); });
+let outputTail = '';
+function captureCloud(chunk) {
+  if (!cloudEnabled || cloud.url) return;
+  outputTail = (outputTail + chunk.toString().replace(/\x1b\[[0-9;]*m/g, '')).slice(-8192);
+  const url = runURL(outputTail);
+  if (url) { cloud.url = url; notify({ type: 'cloud', cloud }); }
+}
+child.stdout.on('data', chunk => { captureCloud(chunk); log.write(chunk); process.stdout.write(chunk); });
+child.stderr.on('data', chunk => { captureCloud(chunk); log.write(chunk); process.stderr.write(chunk); });
 let peakMemory = 0;
 const k6ProcessSamples = [];
 let sampling = false;
@@ -139,7 +150,7 @@ child.on('close', code => {
   const result = { startedAt, finishedAt: new Date().toISOString(), users, requestedSeconds: seconds,
     organizationId: session.organizationId, counts: session.counts, devices: session.deviceIds.length,
     target: session.baseURL, authModel: 'one supplied account shared across independent virtual dashboard sessions',
-    k6ExitCode: code, cancelled, modelVersion: 'parallel-dashboard-v2', streams: { ...streams, activeAtEnd },
+    cloud, k6ExitCode: code, cancelled, modelVersion: 'parallel-dashboard-v2', streams: { ...streams, activeAtEnd },
     generator: { node: process.version, platform: process.platform, cpus: os.availableParallelism(), totalMemoryBytes: os.totalmem(),
       companionCpu: process.cpuUsage(cpuStart), companionPeakRssBytes: peakMemory, eventLoopP99Ms: eventLoop.percentile(99) / 1e6, k6ProcessSamples },
   };

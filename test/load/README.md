@@ -81,3 +81,7 @@ Use the highest passing **tested** level as a workload-specific capacity lower b
 This suite uses one supplied account across independent virtual sessions in one organization. It does not test 200 distinct identities, login throughput, Google Maps quotas, Firestore/layout loading, notification/chat services, browser JavaScript/rendering, long date ranges, device ingestion, or a long soak. It does not flush shared caches; cross-user report reuse is part of the normal workload.
 
 Server CPU/memory, event-loop lag, worker queues, MySQL connection utilization/slow queries and Redis memory/connections require server-side monitoring to attribute bottlenecks or calculate hardware headroom. The companion's process metrics describe the load generator, not the server. Do not report inferred server resource utilization as a measurement.
+
+## Grafana Cloud reporting
+
+Optional Grafana Cloud reporting is now available through the console checkbox or `npm.cmd run load:cloud`. See the [account setup and lead demo guide](../../docs/grafana-cloud-demo.md). API execution and SSE checks stay local; API metrics stream to Grafana. Earlier sections describing local-only results document the original measurements.

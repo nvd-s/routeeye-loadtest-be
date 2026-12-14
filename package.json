@@ -7,7 +7,27 @@
     "load:ui": "node test/load/ui/server.cjs",
     "load:run": "node test/load/run.cjs",
     "load:analyze": "node test/load/analyze.cjs",
-    "load:series": "node test/load/series.cjs"
+    "load:series": "node test/load/series.cjs",
+    "e2e": "playwright test",
+    "e2e:modules": "playwright test --grep @modules",
+    "e2e:modules:ui": "playwright test --ui --grep @modules",
+    "e2e:crud": "playwright test crud.spec.cjs",
+    "e2e:smoke": "playwright test login.spec.cjs listing.spec.cjs --max-failures=3 --global-timeout=180000",
+    "e2e:smoke:ui": "playwright test login.spec.cjs listing.spec.cjs --ui",
+    "e2e:check": "playwright test --max-failures=5 --global-timeout=900000",
+    "test:runner": "node --test test/unit/*.test.cjs",
+    "e2e:list": "playwright test --list",
+    "e2e:ui": "playwright test --ui",
+    "e2e:headed": "playwright test --headed",
+    "e2e:report": "playwright show-report",
+    "e2e:codegen": "playwright codegen --channel=chrome https://dev.routeeye.io/login",
+    "load:cloud": "node test/load/run.cjs 1 125 --cloud"
   },
-  "engines": { "node": ">=22" }
+  "engines": {
+    "node": ">=22"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.66.0",
+    "artillery": "^2.0.34"
+  }
 }

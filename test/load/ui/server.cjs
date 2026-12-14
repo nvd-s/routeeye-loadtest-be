@@ -4,6 +4,7 @@ const path = require('node:path');
 const crypto = require('node:crypto');
 const { spawn } = require('node:child_process');
 const { history, summarize, MetricsTail } = require('./metrics.cjs');
+const { preflight } = require('../cloud.cjs');
 const root = path.resolve(__dirname, '..');
 const port = Number(process.env.LOAD_UI_PORT || 4178);
 const token = crypto.randomBytes(24).toString('hex');
@@ -15,13 +16,14 @@ function locked() {
   try { const { pid } = JSON.parse(fs.readFileSync(path.join(root, '.local/active-run.json'))); process.kill(pid, 0); return true; }
   catch (error) { return error.code === 'EPERM'; }
 }
-function start(users, seconds) {
+function start(users, seconds, cloud = false) {
   const state = { id: crypto.randomUUID(), users, seconds, status: 'preparing', launchedAt: new Date().toISOString(), elapsedSeconds: 0, activeStreams: 0, streamErrors: 0, live: null };
-  const child = spawn(process.execPath, [path.join(root, 'run.cjs'), String(users), String(seconds)], { cwd: path.resolve(root, '../..'), stdio: ['ignore', 'pipe', 'pipe', 'ipc'], windowsHide: true });
+  const child = spawn(process.execPath, [path.join(root, 'run.cjs'), String(users), String(seconds), ...(cloud ? ['--cloud'] : [])], { cwd: path.resolve(root, '../..'), stdio: ['ignore', 'pipe', 'pipe', 'ipc'], windowsHide: true });
   active = { ...state, child }; tail = null;
   child.stdout.resume(); child.stderr.resume();
   child.on('message', message => {
-    if (message.type === 'prepared') {
+    if (message.type === 'cloud') { active.cloud = message.cloud; }
+    else if (message.type === 'prepared') {
       active.directory = message.directory; active.startedAt = message.startedAt; active.counts = message.counts; active.status = active.status === 'stopping' ? 'stopping' : 'running';
       tail = new MetricsTail(message.directory, message.startedAt);
     } else if (message.type === 'progress') Object.assign(active, { elapsedSeconds: message.elapsedSeconds, activeStreams: message.activeStreams, streamErrors: message.streamErrors });
@@ -80,7 +82,11 @@ const server = http.createServer(async (req, res) => {
         if (!Number.isInteger(data.users) || data.users < 1 || data.users > 200 || !Number.isInteger(data.seconds) || data.seconds < 65 || data.seconds > 1800) return send(res, 400, { error: 'Choose 1–200 users and a duration of 65–1800 seconds.' });
         if (active?.child || locked()) return send(res, 409, { error: 'A test is already running. Wait or stop it first.' });
         if (!fs.existsSync(k6) || !fs.existsSync(path.join(root, '.local/credentials.json'))) return send(res, 400, { error: 'Complete the local k6 and credential setup in test/load/README.md first.' });
-        start(data.users, data.seconds); return send(res, 202, { id: active.id });
+        if (data.cloud !== undefined && typeof data.cloud !== 'boolean') return send(res, 400, { error: 'Cloud must be true or false.' });
+        if (data.cloud) {
+          try { preflight(k6); } catch (error) { return send(res, 400, { error: error.message }); }
+        }
+        start(data.users, data.seconds, data.cloud); return send(res, 202, { id: active.id });
       }
       if (url.pathname === '/api/stop') {
         if (!active?.child) return send(res, 409, { error: 'No UI-started test is running.' });

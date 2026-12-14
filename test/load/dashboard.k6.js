@@ -25,11 +25,12 @@ for (const name of names) {
   thresholds[`http_req_duration{name:${name}}`] = [`p(95)<${name.includes('runtime') || ['trip', 'previous_trip', 'overspeed', 'deviation'].includes(name) ? 5000 : 1000}`];
 }
 export const options = {
+  cloud: { name: __ENV.K6_CLOUD_NAME || 'RouteEye dev dashboard', ...(__ENV.K6_CLOUD_PROJECT_ID ? { projectID: Number(__ENV.K6_CLOUD_PROJECT_ID) } : {}) },
   scenarios: { dashboard: { executor: 'constant-vus', vus: users, duration, gracefulStop: '35s' } },
   thresholds, summaryTrendStats: ['avg', 'min', 'med', 'max', 'p(90)', 'p(95)', 'p(99)'],
   batch: 20, batchPerHost: 6,
   // Device IDs and query strings are intentionally excluded from saved metrics.
-  systemTags: ['name', 'status', 'method', 'scenario', 'expected_response', 'error_code'],
+  systemTags: ['name', 'status', 'method', 'scenario', 'expected_response', 'error_code', ...(__ENV.ROUTEEYE_CLOUD === '1' ? ['error', 'check', 'group'] : [])],
 };
 function query(params) {
   return Object.entries(params).filter(([, v]) => v !== undefined).map(([k, v]) => `${encodeURIComponent(k)}=${encodeURIComponent(v)}`).join('&');
