@@ -1,0 +1,2095 @@
+{
+  "target": "https://dev-api.routeeye.io/api",
+  "branch": "test/dashboard-load-200",
+  "runs": [
+    {
+      "recovery": false,
+      "users": 25,
+      "requestedSeconds": 65,
+      "startedAt": "2026-12-14T06:17:16.052Z",
+      "finishedAt": "2026-12-14T06:18:56.648Z",
+      "modelVersion": "parallel-dashboard-v2",
+      "organizationId": 6,
+      "counts": {
+        "vehicles": 13,
+        "routes": 3,
+        "stops": 17
+      },
+      "devices": 13,
+      "pass": false,
+      "thresholdsFailed": [
+        "http_req_duration{name:recent_alerts}: p(95)<1000",
+        "http_req_duration{name:vehicles}: p(95)<1000",
+        "http_req_duration{name:routes}: p(95)<1000",
+        "http_req_duration{name:alert_counts}: p(95)<1000",
+        "http_req_duration{name:previous_runtime}: p(95)<5000",
+        "dashboard_cycle_ms: p(95)<8000",
+        "http_req_duration{name:stops}: p(95)<1000"
+      ],
+      "requests": 900,
+      "failureRate": 0,
+      "invalidPayloadRate": 0,
+      "overallLatencyMs": {
+        "p(95)": 4329.830355,
+        "p(99)": 5001.8292,
+        "avg": 1587.2858047777772,
+        "min": 24.3792,
+        "med": 1154.66095,
+        "max": 5116.2985,
+        "p(90)": 3849.88885
+      },
+      "cycleMs": {
+        "initial": {
+          "count": 25,
+          "min": 7455,
+          "p50": 7530,
+          "p95": 7718,
+          "p99": 7765.24,
+          "max": 7777
+        },
+        "refresh": {
+          "count": 25,
+          "min": 8108,
+          "p50": 8214,
+          "p95": 8347,
+          "p99": 8349.52,
+          "max": 8350
+        }
+      },
+      "endpoints": {
+        "overspeed": {
+          "count": 50,
+          "min": 463.1586,
+          "p50": 2728.08875,
+          "p95": 3452.753395,
+          "p99": 3457.838264,
+          "max": 3460.9235,
+          "failed": 0,
+          "invalid": 0,
+          "statuses": {
+            "200": 50
+          }
+        },
+        "stops": {
+          "count": 50,
+          "min": 741.6418,
+          "p50": 1504.49705,
+          "p95": 2103.603685,
+          "p99": 2111.058866,
+          "max": 2111.2924,
+          "failed": 0,
+          "invalid": 0,
+          "statuses": {
+            "200": 50
+          }
+        },
+        "routes": {
+          "count": 50,
+          "min": 847.987,
+          "p50": 1330.59835,
+          "p95": 2092.6637349999996,
+          "p99": 2128.001785,
+          "max": 2144.0559,
+          "failed": 0,
+          "invalid": 0,
+          "statuses": {
+            "200": 50
+          }
+        },
+        "deviation": {
+          "count": 50,
+          "min": 864.8529,
+          "p50": 3166.7949,
+          "p95": 4374.797185,
+          "p99": 4390.881332,
+          "max": 4402.8781,
+          "failed": 0,
+          "invalid": 0,
+          "statuses": {
+            "200": 50
+          }
+        },
+        "vehicles": {
+          "count": 25,
+          "min": 914.1573,
+          "p50": 1681.2243,
+          "p95": 1954.4262999999996,
+          "p99": 2016.599216,
+          "max": 2028.14,
+          "failed": 0,
+          "invalid": 0,
+          "statuses": {
+            "200": 25
+          }
+        },
+        "recent_alerts": {
+          "count": 50,
+          "min": 604.6112,
+          "p50": 941.52935,
+          "p95": 1771.30078,
+          "p99": 1821.532647,
+          "max": 1844.489,
+          "failed": 0,
+          "invalid": 0,
+          "statuses": {
+            "200": 50
+          }
+        },
+        "trip": {
+          "count": 50,
+          "min": 1069.9209,
+          "p50": 2301.975,
+          "p95": 2626.381105,
+          "p99": 2631.294376,
+          "max": 2632.2879,
+          "failed": 0,
+          "invalid": 0,
+          "statuses": {
+            "200": 50
+          }
+        },
+        "alert_counts": {
+          "count": 50,
+          "min": 1508.8383,
+          "p50": 1633.31415,
+          "p95": 2399.70102,
+          "p99": 2424.2651769999998,
+          "max": 2431.1412,
+          "failed": 0,
+          "invalid": 0,
+          "statuses": {
+            "200": 50
+          }
+        },
+        "latest_location": {
+          "count": 325,
+          "min": 140.3524,
+          "p50": 481.4917,
+          "p95": 657.0406,
+          "p99": 759.1426759999999,
+          "max": 989.722,
+          "failed": 0,
+          "invalid": 0,
+          "statuses": {
+            "200": 325
+          }
+        },
+        "runtime": {
+          "count": 50,
+          "min": 2187.6292,
+          "p50": 3336.2098000000005,
+          "p95": 4375.768715,
+          "p99": 4406.274683,
+          "max": 4432.0258,
+          "failed": 0,
+          "invalid": 0,
+          "statuses": {
+            "200": 50
+          }
+        },
+        "directions": {
+          "count": 50,
+          "min": 24.3792,
+          "p50": 42.4729,
+          "p95": 281.7224,
+          "p99": 285.173927,
+          "max": 288.4901,
+          "failed": 0,
+          "invalid": 0,
+          "statuses": {
+            "200": 50
+          }
+        },
+        "previous_trip": {
+          "count": 50,
+          "min": 2754.3251,
+          "p50": 3186.3247,
+          "p95": 3721.86537,
+          "p99": 3727.081381,
+          "max": 3729.4104,
+          "failed": 0,
+          "invalid": 0,
+          "statuses": {
+            "200": 50
+          }
+        },
+        "previous_runtime": {
+          "count": 50,
+          "min": 3783.2957,
+          "p50": 4466.92705,
+          "p95": 5075.84306,
+          "p99": 5109.256857,
+          "max": 5116.2985,
+          "failed": 0,
+          "invalid": 0,
+          "statuses": {
+            "200": 50
+          }
+        }
+      },
+      "peakCompletedRequestsPerSecond": 317,
+      "steadyCompletedRequestsPerSecond": 45,
+      "timeWindowCounts": {
+        "initial": {
+          "requests": 625,
+          "failed": 0
+        },
+        "refresh": {
+          "requests": 225,
+          "failed": 0
+        },
+        "grace": {
+          "requests": 50,
+          "failed": 0
+        }
+      },
+      "timeWindowLatencyMs": {
+        "initial": {
+          "count": 625,
+          "min": 30.002,
+          "p50": 610.0757,
+          "p95": 3659.1882599999994,
+          "p99": 5021.6797,
+          "max": 5116.2985
+        },
+        "refresh": {
+          "count": 225,
+          "min": 24.3792,
+          "p50": 1592.0687,
+          "p95": 4344.06138,
+          "p99": 4379.213876,
+          "max": 4432.0258
+        },
+        "grace": {
+          "count": 50,
+          "min": 2754.3251,
+          "p50": 3343.17875,
+          "p95": 3970.096005,
+          "p99": 4000.636752,
+          "max": 4001.8594
+        }
+      },
+      "reportRowCounts": {
+        "overspeed": {
+          "count": 50,
+          "min": 0,
+          "p50": 0,
+          "p95": 0,
+          "p99": 0,
+          "max": 0
+        },
+        "deviation": {
+          "count": 50,
+          "min": 1,
+          "p50": 1,
+          "p95": 1,
+          "p99": 1,
+          "max": 1
+        },
+        "trip": {
+          "count": 50,
+          "min": 6,
+          "p50": 6,
+          "p95": 6,
+          "p99": 6,
+          "max": 6
+        },
+        "runtime": {
+          "count": 50,
+          "min": 13,
+          "p50": 13,
+          "p95": 13,
+          "p99": 13,
+          "max": 13
+        },
+        "previous_trip": {
+          "count": 50,
+          "min": 11,
+          "p50": 11,
+          "p95": 11,
+          "p99": 11,
+          "max": 11
+        },
+        "previous_runtime": {
+          "count": 50,
+          "min": 13,
+          "p50": 13,
+          "p95": 13,
+          "p99": 13,
+          "max": 13
+        }
+      },
+      "locationAvailability": {
+        "rate": 0.7692307692307693,
+        "passes": 250,
+        "fails": 75
+      },
+      "streams": {
+        "requested": 25,
+        "opened": 25,
+        "confirmed": 25,
+        "activeAtEnd": 25,
+        "peakActive": 25,
+        "unexpectedDisconnects": 0,
+        "errors": 0,
+        "bytes": 4176550,
+        "events": 9050,
+        "telemetryEvents": 9025,
+        "sourceTimestampSamples": 0,
+        "handshakeMs": {
+          "count": 25,
+          "min": 112,
+          "p50": 206,
+          "p95": 700.1999999999998,
+          "p99": 882.4799999999996,
+          "max": 936
+        }
+      },
+      "generator": {
+        "node": "v24.15.0",
+        "platform": "win32",
+        "cpus": 8,
+        "totalMemoryBytes": 16825311232,
+        "companionCpu": {
+          "user": 1078000,
+          "system": 187000
+        },
+        "companionPeakRssBytes": 59211776,
+        "eventLoopP99Ms": 37.355519,
+        "k6ProcessSamples": [
+          {
+            "elapsedSeconds": 15.74,
+            "CPU": 2.375,
+            "WorkingSet64": 84750336,
+            "PeakWorkingSet64": 84877312
+          },
+          {
+            "elapsedSeconds": 30.869,
+            "CPU": 2.421875,
+            "WorkingSet64": 88190976,
+            "PeakWorkingSet64": 88190976
+          },
+          {
+            "elapsedSeconds": 45.484,
+            "CPU": 2.46875,
+            "WorkingSet64": 88272896,
+            "PeakWorkingSet64": 88272896
+          },
+          {
+            "elapsedSeconds": 60.528,
+            "CPU": 2.53125,
+            "WorkingSet64": 93040640,
+            "PeakWorkingSet64": 93040640
+          },
+          {
+            "elapsedSeconds": 75.572,
+            "CPU": 2.984375,
+            "WorkingSet64": 86421504,
+            "PeakWorkingSet64": 94400512
+          },
+          {
+            "elapsedSeconds": 90.657,
+            "CPU": 3.21875,
+            "WorkingSet64": 89616384,
+            "PeakWorkingSet64": 94400512
+          }
+        ]
+      }
+    },
+    {
+      "recovery": false,
+      "users": 50,
+      "requestedSeconds": 65,
+      "startedAt": "2026-12-14T06:18:57.748Z",
+      "finishedAt": "2026-12-14T06:20:38.362Z",
+      "modelVersion": "parallel-dashboard-v2",
+      "organizationId": 6,
+      "counts": {
+        "vehicles": 13,
+        "routes": 3,
+        "stops": 17
+      },
+      "devices": 13,
+      "pass": false,
+      "thresholdsFailed": [
+        "http_req_duration{name:runtime}: p(95)<5000",
+        "http_req_duration{name:latest_location}: p(95)<1000",
+        "http_req_duration{name:vehicles}: p(95)<1000",
+        "http_req_duration{name:recent_alerts}: p(95)<1000",
+        "http_req_duration{name:trip}: p(95)<5000",
+        "http_req_duration{name:alert_counts}: p(95)<1000",
+        "http_req_duration{name:stops}: p(95)<1000",
+        "http_req_duration{name:overspeed}: p(95)<5000",
+        "http_req_duration{name:routes}: p(95)<1000",
+        "dashboard_cycle_ms: p(95)<8000",
+        "http_req_duration{name:deviation}: p(95)<5000"
+      ],
+      "requests": 1800,
+      "failureRate": 0,
+      "invalidPayloadRate": 0,
+      "overallLatencyMs": {
+        "p(95)": 9661.918749999999,
+        "p(99)": 10297.600902999999,
+        "avg": 3729.740669722221,
+        "min": 26.3488,
+        "med": 2683.8309,
+        "max": 10364.8996,
+        "p(90)": 7464.981870000003
+      },
+      "cycleMs": {
+        "initial": {
+          "count": 50,
+          "min": 14489,
+          "p50": 14712.5,
+          "p95": 14916.1,
+          "p99": 14962.57,
+          "max": 14966
+        },
+        "refresh": {
+          "count": 50,
+          "min": 8996,
+          "p50": 9112,
+          "p95": 9301.5,
+          "p99": 9356.26,
+          "max": 9369
+        }
+      },
+      "endpoints": {
+        "vehicles": {
+          "count": 50,
+          "min": 1142.8409,
+          "p50": 5621.0445500000005,
+          "p95": 6640.642534999999,
+          "p99": 7001.554563,
+          "max": 7085.9577,
+          "failed": 0,
+          "invalid": 0,
+          "statuses": {
+            "200": 50
+          }
+        },
+        "recent_alerts": {
+          "count": 100,
+          "min": 109.2519,
+          "p50": 3721.4013,
+          "p95": 6347.74338,
+          "p99": 6478.39572,
+          "max": 6599.544,
+          "failed": 0,
+          "invalid": 0,
+          "statuses": {
+            "200": 100
+          }
+        },
+        "routes": {
+          "count": 100,
+          "min": 2158.5729,
+          "p50": 5172.22005,
+          "p95": 8028.11861,
+          "p99": 8063.007710000001,
+          "max": 8066.9984,
+          "failed": 0,
+          "invalid": 0,
+          "statuses": {
+            "200": 100
+          }
+        },
+        "alert_counts": {
+          "count": 100,
+          "min": 2934.2436,
+          "p50": 5805.8242,
+          "p95": 9506.248435,
+          "p99": 9536.379507000001,
+          "max": 9554.9922,
+          "failed": 0,
+          "invalid": 0,
+          "statuses": {
+            "200": 100
+          }
+        },
+        "stops": {
+          "count": 100,
+          "min": 2948.0314,
+          "p50": 5545.0545999999995,
+          "p95": 8511.39207,
+          "p99": 8534.504730999999,
+          "max": 8552.6149,
+          "failed": 0,
+          "invalid": 0,
+          "statuses": {
+            "200": 100
+          }
+        },
+        "overspeed": {
+          "count": 100,
+          "min": 5835.6939,
+          "p50": 6322.631149999999,
+          "p95": 6654.321275,
+          "p99": 6678.775964,
+          "max": 6680.495,
+          "failed": 0,
+          "invalid": 0,
+          "statuses": {
+            "200": 100
+          }
+        },
+        "latest_location": {
+          "count": 650,
+          "min": 579.1743,
+          "p50": 1232.68555,
+          "p95": 2681.3055899999995,
+          "p99": 4580.0363,
+          "max": 4597.3019,
+          "failed": 0,
+          "invalid": 0,
+          "statuses": {
+            "200": 650
+          }
+        },
+        "runtime": {
+          "count": 100,
+          "min": 6565.7151,
+          "p50": 6911.2417000000005,
+          "p95": 7245.193035,
+          "p99": 7319.448923000001,
+          "max": 7435.1624,
+          "failed": 0,
+          "invalid": 0,
+          "statuses": {
+            "200": 100
+          }
+        },
+        "trip": {
+          "count": 100,
+          "min": 3684.3022,
+          "p50": 6614.09215,
+          "p95": 10314.429975,
+          "p99": 10339.394182,
+          "max": 10341.2041,
+          "failed": 0,
+          "invalid": 0,
+          "statuses": {
+            "200": 100
+          }
+        },
+        "deviation": {
+          "count": 100,
+          "min": 6894.4542,
+          "p50": 8323.0305,
+          "p95": 10335.484515,
+          "p99": 10360.563202,
+          "max": 10364.8996,
+          "failed": 0,
+          "invalid": 0,
+          "statuses": {
+            "200": 100
+          }
+        },
+        "directions": {
+          "count": 100,
+          "min": 26.3488,
+          "p50": 116.0808,
+          "p95": 779.593825,
+          "p99": 803.2947889999999,
+          "max": 803.5412,
+          "failed": 0,
+          "invalid": 0,
+          "statuses": {
+            "200": 100
+          }
+        },
+        "previous_trip": {
+          "count": 100,
+          "min": 1308.0489,
+          "p50": 2071.47555,
+          "p95": 2622.99339,
+          "p99": 2624.328497,
+          "max": 2624.8925,
+          "failed": 0,
+          "invalid": 0,
+          "statuses": {
+            "200": 100
+          }
+        },
+        "previous_runtime": {
+          "count": 100,
+          "min": 2050.757,
+          "p50": 3154.1724000000004,
+          "p95": 4354.59582,
+          "p99": 4426.1604130000005,
+          "max": 4439.002,
+          "failed": 0,
+          "invalid": 0,
+          "statuses": {
+            "200": 100
+          }
+        }
+      },
+      "peakCompletedRequestsPerSecond": 577,
+      "steadyCompletedRequestsPerSecond": 29.8,
+      "timeWindowCounts": {
+        "initial": {
+          "requests": 1250,
+          "failed": 0
+        },
+        "refresh": {
+          "requests": 149,
+          "failed": 0
+        },
+        "grace": {
+          "requests": 401,
+          "failed": 0
+        }
+      },
+      "timeWindowLatencyMs": {
+        "initial": {
+          "count": 1250,
+          "min": 113.724,
+          "p50": 1995.4818,
+          "p95": 10024.180199999999,
+          "p99": 10318.312866,
+          "max": 10364.8996
+        },
+        "refresh": {
+          "count": 149,
+          "min": 28.3769,
+          "p50": 3687.4171,
+          "p95": 4650.9289,
+          "p99": 4760.02274,
+          "max": 4804.7484
+        },
+        "grace": {
+          "count": 401,
+          "min": 26.3488,
+          "p50": 5397.6443,
+          "p95": 6937.8098,
+          "p99": 7044.1893,
+          "max": 7137.3133
+        }
+      },
+      "reportRowCounts": {
+        "overspeed": {
+          "count": 100,
+          "min": 0,
+          "p50": 0,
+          "p95": 0,
+          "p99": 0,
+          "max": 0
+        },
+        "runtime": {
+          "count": 100,
+          "min": 13,
+          "p50": 13,
+          "p95": 13,
+          "p99": 13,
+          "max": 13
+        },
+        "trip": {
+          "count": 100,
+          "min": 6,
+          "p50": 6,
+          "p95": 6,
+          "p99": 6,
+          "max": 6
+        },
+        "deviation": {
+          "count": 100,
+          "min": 1,
+          "p50": 1,
+          "p95": 1,
+          "p99": 1,
+          "max": 1
+        },
+        "previous_trip": {
+          "count": 100,
+          "min": 11,
+          "p50": 11,
+          "p95": 11,
+          "p99": 11,
+          "max": 11
+        },
+        "previous_runtime": {
+          "count": 100,
+          "min": 13,
+          "p50": 13,
+          "p95": 13,
+          "p99": 13,
+          "max": 13
+        }
+      },
+      "locationAvailability": {
+        "rate": 0.7692307692307693,
+        "passes": 500,
+        "fails": 150
+      },
+      "streams": {
+        "requested": 50,
+        "opened": 50,
+        "confirmed": 50,
+        "activeAtEnd": 50,
+        "peakActive": 50,
+        "unexpectedDisconnects": 0,
+        "errors": 0,
+        "bytes": 9443354,
+        "events": 20818,
+        "telemetryEvents": 20768,
+        "sourceTimestampSamples": 0,
+        "handshakeMs": {
+          "count": 50,
+          "min": 198,
+          "p50": 406,
+          "p95": 2174.1,
+          "p99": 2287.0899999999997,
+          "max": 2365
+        }
+      },
+      "generator": {
+        "node": "v24.15.0",
+        "platform": "win32",
+        "cpus": 8,
+        "totalMemoryBytes": 16825311232,
+        "companionCpu": {
+          "user": 1656000,
+          "system": 437000
+        },
+        "companionPeakRssBytes": 63516672,
+        "eventLoopP99Ms": 35.880959,
+        "k6ProcessSamples": [
+          {
+            "elapsedSeconds": 15.462,
+            "CPU": 6.3125,
+            "WorkingSet64": 116699136,
+            "PeakWorkingSet64": 123621376
+          },
+          {
+            "elapsedSeconds": 30.442,
+            "CPU": 6.640625,
+            "WorkingSet64": 121569280,
+            "PeakWorkingSet64": 123621376
+          },
+          {
+            "elapsedSeconds": 45.557,
+            "CPU": 6.890625,
+            "WorkingSet64": 124461056,
+            "PeakWorkingSet64": 124461056
+          },
+          {
+            "elapsedSeconds": 60.777,
+            "CPU": 7.203125,
+            "WorkingSet64": 137854976,
+            "PeakWorkingSet64": 137854976
+          },
+          {
+            "elapsedSeconds": 75.59,
+            "CPU": 8.84375,
+            "WorkingSet64": 126586880,
+            "PeakWorkingSet64": 138375168
+          },
+          {
+            "elapsedSeconds": 90.638,
+            "CPU": 9.1875,
+            "WorkingSet64": 131256320,
+            "PeakWorkingSet64": 138375168
+          }
+        ]
+      }
+    },
+    {
+      "recovery": false,
+      "users": 100,
+      "requestedSeconds": 65,
+      "startedAt": "2026-12-14T06:20:39.540Z",
+      "finishedAt": "2026-12-14T06:22:20.243Z",
+      "modelVersion": "parallel-dashboard-v2",
+      "organizationId": 6,
+      "counts": {
+        "vehicles": 13,
+        "routes": 3,
+        "stops": 17
+      },
+      "devices": 13,
+      "pass": false,
+      "thresholdsFailed": [
+        "http_req_duration{name:overspeed}: p(95)<5000",
+        "http_req_duration{name:previous_trip}: p(95)<5000",
+        "http_req_duration{name:stops}: p(95)<1000",
+        "dashboard_cycle_ms: p(95)<8000",
+        "http_req_duration{name:routes}: p(95)<1000",
+        "http_req_duration{name:latest_location}: p(95)<1000",
+        "http_req_duration{name:runtime}: p(95)<5000",
+        "http_req_duration{name:directions}: p(95)<1000",
+        "http_req_duration{name:alert_counts}: p(95)<1000",
+        "http_req_duration{name:trip}: p(95)<5000",
+        "http_req_duration{name:previous_runtime}: p(95)<5000",
+        "http_req_duration{name:deviation}: p(95)<5000",
+        "http_req_duration{name:recent_alerts}: p(95)<1000",
+        "http_req_duration{name:vehicles}: p(95)<1000"
+      ],
+      "requests": 3600,
+      "failureRate": 0,
+      "invalidPayloadRate": 0,
+      "overallLatencyMs": {
+        "avg": 6208.363103249979,
+        "min": 46.4362,
+        "med": 4910.30985,
+        "max": 17297.7876,
+        "p(90)": 12138.934490000001,
+        "p(95)": 14635.493484999997,
+        "p(99)": 16517.91869999999
+      },
+      "cycleMs": {
+        "initial": {
+          "count": 100,
+          "min": 23211,
+          "p50": 23502.5,
+          "p95": 23722.45,
+          "p99": 23856.58,
+          "max": 24013
+        },
+        "refresh": {
+          "count": 100,
+          "min": 16477,
+          "p50": 16819.5,
+          "p95": 17058.8,
+          "p99": 17091.23,
+          "max": 17213
+        }
+      },
+      "endpoints": {
+        "recent_alerts": {
+          "count": 200,
+          "min": 1009.1173,
+          "p50": 9403.0547,
+          "p95": 11602.983879999992,
+          "p99": 12811.669979,
+          "max": 12858.6466,
+          "failed": 0,
+          "invalid": 0,
+          "statuses": {
+            "200": 200
+          }
+        },
+        "vehicles": {
+          "count": 100,
+          "min": 1683.8443,
+          "p50": 9356.33565,
+          "p95": 12767.367844999999,
+          "p99": 13945.594192,
+          "max": 13946.821,
+          "failed": 0,
+          "invalid": 0,
+          "statuses": {
+            "200": 100
+          }
+        },
+        "routes": {
+          "count": 200,
+          "min": 1274.3002,
+          "p50": 10600.96775,
+          "p95": 13335.66631,
+          "p99": 15004.763324000001,
+          "max": 15038.0236,
+          "failed": 0,
+          "invalid": 0,
+          "statuses": {
+            "200": 200
+          }
+        },
+        "stops": {
+          "count": 200,
+          "min": 2790.4193,
+          "p50": 11356.873950000001,
+          "p95": 15120.491884999998,
+          "p99": 16795.319829,
+          "max": 16988.365,
+          "failed": 0,
+          "invalid": 0,
+          "statuses": {
+            "200": 200
+          }
+        },
+        "alert_counts": {
+          "count": 200,
+          "min": 3600.2591,
+          "p50": 11908.115300000001,
+          "p95": 16105.21884,
+          "p99": 17271.457658,
+          "max": 17297.7876,
+          "failed": 0,
+          "invalid": 0,
+          "statuses": {
+            "200": 200
+          }
+        },
+        "deviation": {
+          "count": 200,
+          "min": 3924.8125,
+          "p50": 12106.239450000001,
+          "p95": 13252.767129999998,
+          "p99": 14868.801319,
+          "max": 14899.6616,
+          "failed": 0,
+          "invalid": 0,
+          "statuses": {
+            "200": 200
+          }
+        },
+        "trip": {
+          "count": 200,
+          "min": 3960.7369,
+          "p50": 5814.004849999999,
+          "p95": 15119.841545,
+          "p99": 16795.314505000002,
+          "max": 16883.9293,
+          "failed": 0,
+          "invalid": 0,
+          "statuses": {
+            "200": 200
+          }
+        },
+        "overspeed": {
+          "count": 200,
+          "min": 8131.1133,
+          "p50": 10364.53525,
+          "p95": 10725.826265,
+          "p99": 10770.782403000001,
+          "max": 10771.5054,
+          "failed": 0,
+          "invalid": 0,
+          "statuses": {
+            "200": 200
+          }
+        },
+        "latest_location": {
+          "count": 1300,
+          "min": 235.6248,
+          "p50": 2434.1849,
+          "p95": 8152.2006,
+          "p99": 8278.922076,
+          "max": 8342.5422,
+          "failed": 0,
+          "invalid": 0,
+          "statuses": {
+            "200": 1300
+          }
+        },
+        "runtime": {
+          "count": 200,
+          "min": 8293.8322,
+          "p50": 11999.68865,
+          "p95": 16655.010935000002,
+          "p99": 16810.988447,
+          "max": 16988.365,
+          "failed": 0,
+          "invalid": 0,
+          "statuses": {
+            "200": 200
+          }
+        },
+        "directions": {
+          "count": 200,
+          "min": 46.4362,
+          "p50": 773.0011,
+          "p95": 4362.4275,
+          "p99": 4382.6777950000005,
+          "max": 4389.1805,
+          "failed": 0,
+          "invalid": 0,
+          "statuses": {
+            "200": 200
+          }
+        },
+        "previous_trip": {
+          "count": 200,
+          "min": 1913.4554,
+          "p50": 4125.395549999999,
+          "p95": 5141.948985,
+          "p99": 5225.212654,
+          "max": 5238.5606,
+          "failed": 0,
+          "invalid": 0,
+          "statuses": {
+            "200": 200
+          }
+        },
+        "previous_runtime": {
+          "count": 200,
+          "min": 2677.9155,
+          "p50": 5429.80675,
+          "p95": 6523.282875,
+          "p99": 6600.51877,
+          "max": 6657.0555,
+          "failed": 0,
+          "invalid": 0,
+          "statuses": {
+            "200": 200
+          }
+        }
+      },
+      "peakCompletedRequestsPerSecond": 430,
+      "steadyCompletedRequestsPerSecond": 7.6,
+      "timeWindowCounts": {
+        "initial": {
+          "requests": 2500,
+          "failed": 0
+        },
+        "refresh": {
+          "requests": 38,
+          "failed": 0
+        },
+        "grace": {
+          "requests": 1062,
+          "failed": 0
+        }
+      },
+      "timeWindowLatencyMs": {
+        "initial": {
+          "count": 2500,
+          "min": 46.4362,
+          "p50": 3629.8292,
+          "p95": 15323.3676,
+          "p99": 16708.174808999993,
+          "max": 17297.7876
+        },
+        "refresh": {
+          "count": 38,
+          "min": 1009.1173,
+          "p50": 1361.6805,
+          "p95": 1515.8350050000001,
+          "p99": 1516.3286,
+          "max": 1516.3286
+        },
+        "grace": {
+          "count": 1062,
+          "min": 87.5124,
+          "p50": 9316.18445,
+          "p95": 12136.46486,
+          "p99": 12229.932479000003,
+          "max": 14326.627
+        }
+      },
+      "reportRowCounts": {
+        "deviation": {
+          "count": 200,
+          "min": 1,
+          "p50": 1,
+          "p95": 1,
+          "p99": 1,
+          "max": 1
+        },
+        "trip": {
+          "count": 200,
+          "min": 6,
+          "p50": 6,
+          "p95": 6,
+          "p99": 6,
+          "max": 6
+        },
+        "overspeed": {
+          "count": 200,
+          "min": 0,
+          "p50": 0,
+          "p95": 0,
+          "p99": 0,
+          "max": 0
+        },
+        "runtime": {
+          "count": 200,
+          "min": 13,
+          "p50": 13,
+          "p95": 13,
+          "p99": 13,
+          "max": 13
+        },
+        "previous_trip": {
+          "count": 200,
+          "min": 11,
+          "p50": 11,
+          "p95": 11,
+          "p99": 11,
+          "max": 11
+        },
+        "previous_runtime": {
+          "count": 200,
+          "min": 13,
+          "p50": 13,
+          "p95": 13,
+          "p99": 13,
+          "max": 13
+        }
+      },
+      "locationAvailability": {
+        "fails": 300,
+        "rate": 0.7692307692307693,
+        "passes": 1000
+      },
+      "streams": {
+        "requested": 100,
+        "opened": 100,
+        "confirmed": 100,
+        "activeAtEnd": 100,
+        "peakActive": 100,
+        "unexpectedDisconnects": 0,
+        "errors": 0,
+        "bytes": 20380514,
+        "events": 51489,
+        "telemetryEvents": 51389,
+        "sourceTimestampSamples": 0,
+        "handshakeMs": {
+          "count": 100,
+          "min": 375,
+          "p50": 563.5,
+          "p95": 3384.599999999999,
+          "p99": 3774.11,
+          "max": 3785
+        }
+      },
+      "generator": {
+        "node": "v24.15.0",
+        "platform": "win32",
+        "cpus": 8,
+        "totalMemoryBytes": 16825311232,
+        "companionCpu": {
+          "user": 2516000,
+          "system": 390000
+        },
+        "companionPeakRssBytes": 70778880,
+        "eventLoopP99Ms": 35.880959,
+        "k6ProcessSamples": [
+          {
+            "elapsedSeconds": 15.531,
+            "CPU": 7.46875,
+            "WorkingSet64": 172466176,
+            "PeakWorkingSet64": 186716160
+          },
+          {
+            "elapsedSeconds": 30.503,
+            "CPU": 9.375,
+            "WorkingSet64": 195276800,
+            "PeakWorkingSet64": 195276800
+          },
+          {
+            "elapsedSeconds": 45.549,
+            "CPU": 9.421875,
+            "WorkingSet64": 200327168,
+            "PeakWorkingSet64": 200327168
+          },
+          {
+            "elapsedSeconds": 60.516,
+            "CPU": 9.46875,
+            "WorkingSet64": 228597760,
+            "PeakWorkingSet64": 228597760
+          },
+          {
+            "elapsedSeconds": 75.573,
+            "CPU": 11.140625,
+            "WorkingSet64": 177393664,
+            "PeakWorkingSet64": 261136384
+          },
+          {
+            "elapsedSeconds": 90.713,
+            "CPU": 11.78125,
+            "WorkingSet64": 198864896,
+            "PeakWorkingSet64": 261136384
+          }
+        ]
+      }
+    },
+    {
+      "recovery": false,
+      "users": 200,
+      "requestedSeconds": 305,
+      "startedAt": "2026-12-14T06:22:21.526Z",
+      "finishedAt": "2026-12-14T06:28:02.259Z",
+      "modelVersion": "parallel-dashboard-v2",
+      "organizationId": 6,
+      "counts": {
+        "vehicles": 13,
+        "routes": 3,
+        "stops": 17
+      },
+      "devices": 13,
+      "pass": false,
+      "thresholdsFailed": [
+        "http_req_duration{name:previous_runtime}: p(95)<5000",
+        "http_req_duration{name:runtime}: p(95)<5000",
+        "http_req_duration{name:routes}: p(95)<1000",
+        "dashboard_cycle_ms: p(95)<8000",
+        "http_req_duration{name:overspeed}: p(95)<5000",
+        "http_req_duration{name:previous_trip}: p(95)<5000",
+        "http_req_duration{name:deviation}: p(95)<5000",
+        "http_req_duration{name:alert_counts}: p(95)<1000",
+        "http_req_failed: rate<0.01",
+        "http_req_duration{name:latest_location}: p(95)<1000",
+        "http_req_duration{name:stops}: p(95)<1000",
+        "http_req_duration{name:vehicles}: p(95)<1000",
+        "http_req_duration{name:trip}: p(95)<5000",
+        "payload_valid: rate>0.99",
+        "http_req_duration{name:recent_alerts}: p(95)<1000",
+        "http_req_duration{name:directions}: p(95)<1000"
+      ],
+      "requests": 16000,
+      "failureRate": 0.135125,
+      "invalidPayloadRate": 0.13512500000000005,
+      "overallLatencyMs": {
+        "med": 15182.97645,
+        "max": 30031.6015,
+        "p(90)": 30000.079,
+        "p(95)": 30000.946,
+        "p(99)": 30009.430742,
+        "avg": 15252.723289300038,
+        "min": 27.1709
+      },
+      "cycleMs": {
+        "initial": {
+          "count": 200,
+          "min": 40119,
+          "p50": 46365.5,
+          "p95": 46450.05,
+          "p99": 46513.01,
+          "max": 46732
+        },
+        "refresh": {
+          "count": 1000,
+          "min": 22856,
+          "p50": 53326,
+          "p95": 56189.2,
+          "p99": 56686.01,
+          "max": 56924
+        }
+      },
+      "endpoints": {
+        "vehicles": {
+          "count": 200,
+          "min": 4087.8437,
+          "p50": 19269.308100000002,
+          "p95": 27879.495085,
+          "p99": 28277.719046,
+          "max": 28567.1515,
+          "failed": 10,
+          "invalid": 10,
+          "statuses": {
+            "0": 10,
+            "200": 190
+          }
+        },
+        "trip": {
+          "count": 1200,
+          "min": 4521.6313,
+          "p50": 23724.07775,
+          "p95": 30006.327924999998,
+          "p99": 30014.761202,
+          "max": 30031.6015,
+          "failed": 200,
+          "invalid": 200,
+          "statuses": {
+            "0": 200,
+            "200": 1000
+          }
+        },
+        "recent_alerts": {
+          "count": 1200,
+          "min": 570.9799,
+          "p50": 12902.16165,
+          "p95": 23145.32849,
+          "p99": 27645.314874,
+          "max": 28607.3667,
+          "failed": 10,
+          "invalid": 10,
+          "statuses": {
+            "0": 10,
+            "200": 1190
+          }
+        },
+        "overspeed": {
+          "count": 1200,
+          "min": 4525.6646,
+          "p50": 22545.161549999997,
+          "p95": 30006.967255,
+          "p99": 30014.484383,
+          "max": 30029.2443,
+          "failed": 262,
+          "invalid": 262,
+          "statuses": {
+            "0": 262,
+            "200": 938
+          }
+        },
+        "deviation": {
+          "count": 1200,
+          "min": 4538.5879,
+          "p50": 22147.260150000002,
+          "p95": 30006.9683,
+          "p99": 30013.0801,
+          "max": 30029.2443,
+          "failed": 257,
+          "invalid": 257,
+          "statuses": {
+            "0": 257,
+            "200": 943
+          }
+        },
+        "alert_counts": {
+          "count": 1200,
+          "min": 4525.2809,
+          "p50": 17949.2493,
+          "p95": 28175.9254,
+          "p99": 29149.220502,
+          "max": 29433.1467,
+          "failed": 178,
+          "invalid": 178,
+          "statuses": {
+            "0": 178,
+            "200": 1022
+          }
+        },
+        "routes": {
+          "count": 1200,
+          "min": 667.171,
+          "p50": 15020.36715,
+          "p95": 25134.249909999995,
+          "p99": 28499.833951999997,
+          "max": 29282.8072,
+          "failed": 61,
+          "invalid": 61,
+          "statuses": {
+            "0": 61,
+            "200": 1139
+          }
+        },
+        "stops": {
+          "count": 1200,
+          "min": 4257.9412,
+          "p50": 16684.2414,
+          "p95": 27086.949715000002,
+          "p99": 29142.994324,
+          "max": 29339.6685,
+          "failed": 143,
+          "invalid": 143,
+          "statuses": {
+            "0": 143,
+            "200": 1057
+          }
+        },
+        "runtime": {
+          "count": 1200,
+          "min": 4914.1613,
+          "p50": 22154.25545,
+          "p95": 30006.85022,
+          "p99": 30013.959897,
+          "max": 30031.6015,
+          "failed": 241,
+          "invalid": 241,
+          "statuses": {
+            "0": 241,
+            "200": 959
+          }
+        },
+        "latest_location": {
+          "count": 2600,
+          "min": 496.822,
+          "p50": 5950.2349,
+          "p95": 11820.920175,
+          "p99": 16754.919898999997,
+          "max": 19951.2148,
+          "failed": 0,
+          "invalid": 0,
+          "statuses": {
+            "200": 2600
+          }
+        },
+        "previous_trip": {
+          "count": 1200,
+          "min": 428.779,
+          "p50": 22115.61905,
+          "p95": 30001.54788,
+          "p99": 30010.374859,
+          "max": 30018.6058,
+          "failed": 400,
+          "invalid": 400,
+          "statuses": {
+            "0": 400,
+            "200": 800
+          }
+        },
+        "previous_runtime": {
+          "count": 1200,
+          "min": 643.1162,
+          "p50": 21947.572249999997,
+          "p95": 30001.628165000002,
+          "p99": 30008.611925,
+          "max": 30021.8089,
+          "failed": 400,
+          "invalid": 400,
+          "statuses": {
+            "0": 400,
+            "200": 800
+          }
+        },
+        "directions": {
+          "count": 1200,
+          "min": 27.1709,
+          "p50": 949.5019500000001,
+          "p95": 5894.5908549999995,
+          "p99": 9109.899865000001,
+          "max": 9864.9054,
+          "failed": 0,
+          "invalid": 0,
+          "statuses": {
+            "200": 1200
+          }
+        }
+      },
+      "peakCompletedRequestsPerSecond": 850,
+      "steadyCompletedRequestsPerSecond": 35.97551020408163,
+      "timeWindowCounts": {
+        "initial": {
+          "requests": 5000,
+          "failed": 474
+        },
+        "refresh": {
+          "requests": 8814,
+          "failed": 1600
+        },
+        "grace": {
+          "requests": 2186,
+          "failed": 88
+        }
+      },
+      "timeWindowLatencyMs": {
+        "initial": {
+          "count": 5000,
+          "min": 124.6191,
+          "p50": 9608.8804,
+          "p95": 26536.324495000004,
+          "p99": 28981.8872,
+          "max": 29433.1467
+        },
+        "refresh": {
+          "count": 8814,
+          "min": 27.1709,
+          "p50": 18441.2388,
+          "p95": 30003.4779,
+          "p99": 30012.275016,
+          "max": 30031.6015
+        },
+        "grace": {
+          "count": 2186,
+          "min": 368.0201,
+          "p50": 12982.97125,
+          "p95": 27888.383725,
+          "p99": 30000.589555,
+          "max": 30013.7644
+        }
+      },
+      "reportRowCounts": {
+        "trip": {
+          "count": 1000,
+          "min": 6,
+          "p50": 6,
+          "p95": 6,
+          "p99": 6,
+          "max": 6
+        },
+        "overspeed": {
+          "count": 938,
+          "min": 0,
+          "p50": 0,
+          "p95": 1,
+          "p99": 1,
+          "max": 1
+        },
+        "deviation": {
+          "count": 943,
+          "min": 1,
+          "p50": 1,
+          "p95": 1,
+          "p99": 1,
+          "max": 1
+        },
+        "runtime": {
+          "count": 959,
+          "min": 13,
+          "p50": 13,
+          "p95": 13,
+          "p99": 13,
+          "max": 13
+        },
+        "previous_trip": {
+          "count": 800,
+          "min": 11,
+          "p50": 11,
+          "p95": 11,
+          "p99": 11,
+          "max": 11
+        },
+        "previous_runtime": {
+          "count": 800,
+          "min": 13,
+          "p50": 13,
+          "p95": 13,
+          "p99": 13,
+          "max": 13
+        }
+      },
+      "locationAvailability": {
+        "rate": 0.7692307692307693,
+        "passes": 2000,
+        "fails": 600
+      },
+      "streams": {
+        "requested": 200,
+        "opened": 196,
+        "confirmed": 196,
+        "activeAtEnd": 196,
+        "peakActive": 196,
+        "unexpectedDisconnects": 0,
+        "errors": 4,
+        "bytes": 127762445,
+        "events": 317036,
+        "telemetryEvents": 316840,
+        "sourceTimestampSamples": 0,
+        "handshakeMs": {
+          "count": 196,
+          "min": 295,
+          "p50": 8848.5,
+          "p95": 13603.25,
+          "p99": 14107.3,
+          "max": 14148
+        }
+      },
+      "generator": {
+        "node": "v24.15.0",
+        "platform": "win32",
+        "cpus": 8,
+        "totalMemoryBytes": 16825311232,
+        "companionCpu": {
+          "user": 8625000,
+          "system": 1640000
+        },
+        "companionPeakRssBytes": 88977408,
+        "eventLoopP99Ms": 35.454975,
+        "k6ProcessSamples": [
+          {
+            "elapsedSeconds": 15.552,
+            "CPU": 15.25,
+            "WorkingSet64": 313724928,
+            "PeakWorkingSet64": 338808832
+          },
+          {
+            "elapsedSeconds": 30.618,
+            "CPU": 17.875,
+            "WorkingSet64": 298778624,
+            "PeakWorkingSet64": 338808832
+          },
+          {
+            "elapsedSeconds": 45.455,
+            "CPU": 20.03125,
+            "WorkingSet64": 301277184,
+            "PeakWorkingSet64": 338808832
+          },
+          {
+            "elapsedSeconds": 60.48,
+            "CPU": 20.71875,
+            "WorkingSet64": 299794432,
+            "PeakWorkingSet64": 338808832
+          },
+          {
+            "elapsedSeconds": 75.462,
+            "CPU": 21.9375,
+            "WorkingSet64": 305258496,
+            "PeakWorkingSet64": 338808832
+          },
+          {
+            "elapsedSeconds": 90.773,
+            "CPU": 24.734375,
+            "WorkingSet64": 280559616,
+            "PeakWorkingSet64": 338808832
+          },
+          {
+            "elapsedSeconds": 105.78,
+            "CPU": 24.75,
+            "WorkingSet64": 280559616,
+            "PeakWorkingSet64": 338808832
+          },
+          {
+            "elapsedSeconds": 120.541,
+            "CPU": 25.609375,
+            "WorkingSet64": 291127296,
+            "PeakWorkingSet64": 338808832
+          },
+          {
+            "elapsedSeconds": 135.516,
+            "CPU": 26.5625,
+            "WorkingSet64": 304091136,
+            "PeakWorkingSet64": 338808832
+          },
+          {
+            "elapsedSeconds": 150.544,
+            "CPU": 28.828125,
+            "WorkingSet64": 277581824,
+            "PeakWorkingSet64": 338808832
+          },
+          {
+            "elapsedSeconds": 165.558,
+            "CPU": 28.84375,
+            "WorkingSet64": 277581824,
+            "PeakWorkingSet64": 338808832
+          },
+          {
+            "elapsedSeconds": 180.58,
+            "CPU": 29.234375,
+            "WorkingSet64": 280485888,
+            "PeakWorkingSet64": 338808832
+          },
+          {
+            "elapsedSeconds": 195.554,
+            "CPU": 29.984375,
+            "WorkingSet64": 288063488,
+            "PeakWorkingSet64": 338808832
+          },
+          {
+            "elapsedSeconds": 210.741,
+            "CPU": 31.625,
+            "WorkingSet64": 289173504,
+            "PeakWorkingSet64": 338808832
+          },
+          {
+            "elapsedSeconds": 225.576,
+            "CPU": 31.65625,
+            "WorkingSet64": 261124096,
+            "PeakWorkingSet64": 338808832
+          },
+          {
+            "elapsedSeconds": 240.643,
+            "CPU": 33.171875,
+            "WorkingSet64": 281653248,
+            "PeakWorkingSet64": 338808832
+          },
+          {
+            "elapsedSeconds": 255.567,
+            "CPU": 35,
+            "WorkingSet64": 304947200,
+            "PeakWorkingSet64": 338808832
+          },
+          {
+            "elapsedSeconds": 270.573,
+            "CPU": 38.953125,
+            "WorkingSet64": 334729216,
+            "PeakWorkingSet64": 338808832
+          },
+          {
+            "elapsedSeconds": 285.6,
+            "CPU": 39.34375,
+            "WorkingSet64": 338632704,
+            "PeakWorkingSet64": 338808832
+          },
+          {
+            "elapsedSeconds": 300.579,
+            "CPU": 39.65625,
+            "WorkingSet64": 378568704,
+            "PeakWorkingSet64": 378568704
+          },
+          {
+            "elapsedSeconds": 315.612,
+            "CPU": 41.34375,
+            "WorkingSet64": 408326144,
+            "PeakWorkingSet64": 484216832
+          },
+          {
+            "elapsedSeconds": 330.605,
+            "CPU": 44.03125,
+            "WorkingSet64": 289370112,
+            "PeakWorkingSet64": 484216832
+          }
+        ]
+      }
+    },
+    {
+      "recovery": true,
+      "users": 1,
+      "requestedSeconds": 65,
+      "startedAt": "2026-12-14T06:28:03.502Z",
+      "finishedAt": "2026-12-14T06:29:44.038Z",
+      "modelVersion": "parallel-dashboard-v2",
+      "organizationId": 6,
+      "counts": {
+        "vehicles": 13,
+        "routes": 3,
+        "stops": 17
+      },
+      "devices": 13,
+      "pass": true,
+      "thresholdsFailed": [],
+      "requests": 36,
+      "failureRate": 0,
+      "invalidPayloadRate": 0,
+      "overallLatencyMs": {
+        "p(90)": 2913.9238,
+        "p(95)": 3406.7805,
+        "p(99)": 4475.033794999999,
+        "avg": 806.5226805555557,
+        "min": 34.7159,
+        "med": 96.44045,
+        "max": 4794.3424
+      },
+      "cycleMs": {
+        "initial": {
+          "count": 1,
+          "min": 4980,
+          "p50": 4980,
+          "p95": 4980,
+          "p99": 4980,
+          "max": 4980
+        },
+        "refresh": {
+          "count": 1,
+          "min": 5137,
+          "p50": 5137,
+          "p95": 5137,
+          "p99": 5137,
+          "max": 5137
+        }
+      },
+      "endpoints": {
+        "recent_alerts": {
+          "count": 2,
+          "min": 77.1094,
+          "p50": 89.29814999999999,
+          "p95": 100.26802500000001,
+          "p99": 101.243125,
+          "max": 101.4869,
+          "failed": 0,
+          "invalid": 0,
+          "statuses": {
+            "200": 2
+          }
+        },
+        "vehicles": {
+          "count": 1,
+          "min": 178.4992,
+          "p50": 178.4992,
+          "p95": 178.4992,
+          "p99": 178.4992,
+          "max": 178.4992,
+          "failed": 0,
+          "invalid": 0,
+          "statuses": {
+            "200": 1
+          }
+        },
+        "alert_counts": {
+          "count": 2,
+          "min": 101.6952,
+          "p50": 140.0972,
+          "p95": 174.659,
+          "p99": 177.73116,
+          "max": 178.4992,
+          "failed": 0,
+          "invalid": 0,
+          "statuses": {
+            "200": 2
+          }
+        },
+        "stops": {
+          "count": 2,
+          "min": 120.2696,
+          "p50": 155.3937,
+          "p95": 187.00538999999998,
+          "p99": 189.815318,
+          "max": 190.5178,
+          "failed": 0,
+          "invalid": 0,
+          "statuses": {
+            "200": 2
+          }
+        },
+        "routes": {
+          "count": 2,
+          "min": 155.7078,
+          "p50": 189.091,
+          "p95": 219.13588,
+          "p99": 221.806536,
+          "max": 222.4742,
+          "failed": 0,
+          "invalid": 0,
+          "statuses": {
+            "200": 2
+          }
+        },
+        "latest_location": {
+          "count": 13,
+          "min": 64.7495,
+          "p50": 75.9162,
+          "p95": 84.78253999999998,
+          "p99": 90.071708,
+          "max": 91.394,
+          "failed": 0,
+          "invalid": 0,
+          "statuses": {
+            "200": 13
+          }
+        },
+        "directions": {
+          "count": 2,
+          "min": 34.7159,
+          "p50": 35.8332,
+          "p95": 36.83877,
+          "p99": 36.928154,
+          "max": 36.9505,
+          "failed": 0,
+          "invalid": 0,
+          "statuses": {
+            "200": 2
+          }
+        },
+        "deviation": {
+          "count": 2,
+          "min": 1261.114,
+          "p50": 2254.7386500000002,
+          "p95": 3149.000835,
+          "p99": 3228.490807,
+          "max": 3248.3633,
+          "failed": 0,
+          "invalid": 0,
+          "statuses": {
+            "200": 2
+          }
+        },
+        "trip": {
+          "count": 2,
+          "min": 1983.7965,
+          "p50": 2196.4855,
+          "p95": 2387.9056,
+          "p99": 2404.92072,
+          "max": 2409.1745,
+          "failed": 0,
+          "invalid": 0,
+          "statuses": {
+            "200": 2
+          }
+        },
+        "overspeed": {
+          "count": 2,
+          "min": 2699.4371,
+          "p50": 3290.7346,
+          "p95": 3822.90235,
+          "p99": 3870.20615,
+          "max": 3882.0321,
+          "failed": 0,
+          "invalid": 0,
+          "statuses": {
+            "200": 2
+          }
+        },
+        "runtime": {
+          "count": 2,
+          "min": 3128.4105,
+          "p50": 3961.37645,
+          "p95": 4711.045805000001,
+          "p99": 4777.683081,
+          "max": 4794.3424,
+          "failed": 0,
+          "invalid": 0,
+          "statuses": {
+            "200": 2
+          }
+        },
+        "previous_trip": {
+          "count": 2,
+          "min": 51.7749,
+          "p50": 669.99175,
+          "p95": 1226.386915,
+          "p99": 1275.844263,
+          "max": 1288.2086,
+          "failed": 0,
+          "invalid": 0,
+          "statuses": {
+            "200": 2
+          }
+        },
+        "previous_runtime": {
+          "count": 2,
+          "min": 59.0053,
+          "p50": 966.91445,
+          "p95": 1784.032685,
+          "p99": 1856.665417,
+          "max": 1874.8236,
+          "failed": 0,
+          "invalid": 0,
+          "statuses": {
+            "200": 2
+          }
+        }
+      },
+      "peakCompletedRequestsPerSecond": 19,
+      "steadyCompletedRequestsPerSecond": 2,
+      "timeWindowCounts": {
+        "initial": {
+          "requests": 25,
+          "failed": 0
+        },
+        "refresh": {
+          "requests": 10,
+          "failed": 0
+        },
+        "grace": {
+          "requests": 1,
+          "failed": 0
+        }
+      },
+      "timeWindowLatencyMs": {
+        "initial": {
+          "count": 25,
+          "min": 36.9505,
+          "p50": 75.9162,
+          "p95": 3587.460579999996,
+          "p99": 4575.387927999998,
+          "max": 4794.3424
+        },
+        "refresh": {
+          "count": 10,
+          "min": 34.7159,
+          "p50": 721.9582,
+          "p95": 3194.38454,
+          "p99": 3237.567548,
+          "max": 3248.3633
+        },
+        "grace": {
+          "count": 1,
+          "min": 1874.8236,
+          "p50": 1874.8236,
+          "p95": 1874.8236,
+          "p99": 1874.8236,
+          "max": 1874.8236
+        }
+      },
+      "reportRowCounts": {
+        "deviation": {
+          "count": 2,
+          "min": 1,
+          "p50": 1,
+          "p95": 1,
+          "p99": 1,
+          "max": 1
+        },
+        "trip": {
+          "count": 2,
+          "min": 6,
+          "p50": 6.5,
+          "p95": 6.95,
+          "p99": 6.99,
+          "max": 7
+        },
+        "overspeed": {
+          "count": 2,
+          "min": 1,
+          "p50": 1,
+          "p95": 1,
+          "p99": 1,
+          "max": 1
+        },
+        "runtime": {
+          "count": 2,
+          "min": 13,
+          "p50": 13,
+          "p95": 13,
+          "p99": 13,
+          "max": 13
+        },
+        "previous_trip": {
+          "count": 2,
+          "min": 11,
+          "p50": 11,
+          "p95": 11,
+          "p99": 11,
+          "max": 11
+        },
+        "previous_runtime": {
+          "count": 2,
+          "min": 13,
+          "p50": 13,
+          "p95": 13,
+          "p99": 13,
+          "max": 13
+        }
+      },
+      "locationAvailability": {
+        "rate": 0.7692307692307693,
+        "passes": 10,
+        "fails": 3
+      },
+      "streams": {
+        "requested": 1,
+        "opened": 1,
+        "confirmed": 1,
+        "activeAtEnd": 1,
+        "peakActive": 1,
+        "unexpectedDisconnects": 0,
+        "errors": 0,
+        "bytes": 179593,
+        "events": 418,
+        "telemetryEvents": 417,
+        "sourceTimestampSamples": 0,
+        "handshakeMs": {
+          "count": 1,
+          "min": 175,
+          "p50": 175,
+          "p95": 175,
+          "p99": 175,
+          "max": 175
+        }
+      },
+      "generator": {
+        "node": "v24.15.0",
+        "platform": "win32",
+        "cpus": 8,
+        "totalMemoryBytes": 16825311232,
+        "companionCpu": {
+          "user": 344000,
+          "system": 218000
+        },
+        "companionPeakRssBytes": 50724864,
+        "eventLoopP99Ms": 35.651583,
+        "k6ProcessSamples": [
+          {
+            "elapsedSeconds": 15.414,
+            "CPU": 0.40625,
+            "WorkingSet64": 39903232,
+            "PeakWorkingSet64": 39903232
+          },
+          {
+            "elapsedSeconds": 30.39,
+            "CPU": 0.6875,
+            "WorkingSet64": 40861696,
+            "PeakWorkingSet64": 40960000
+          },
+          {
+            "elapsedSeconds": 45.421,
+            "CPU": 0.890625,
+            "WorkingSet64": 40931328,
+            "PeakWorkingSet64": 40960000
+          },
+          {
+            "elapsedSeconds": 60.38,
+            "CPU": 1,
+            "WorkingSet64": 40382464,
+            "PeakWorkingSet64": 40980480
+          },
+          {
+            "elapsedSeconds": 75.57,
+            "CPU": 1.34375,
+            "WorkingSet64": 41525248,
+            "PeakWorkingSet64": 41525248
+          },
+          {
+            "elapsedSeconds": 90.444,
+            "CPU": 1.40625,
+            "WorkingSet64": 41332736,
+            "PeakWorkingSet64": 41644032
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "name": "routeeye-loadtest-be",
+  "version": "1.0.0",
+  "private": true,
+  "description": "RouteEye dev dashboard load testing and local visual console",
+  "scripts": {
+    "load:ui": "node test/load/ui/server.cjs",
+    "load:run": "node test/load/run.cjs",
+    "load:analyze": "node test/load/analyze.cjs",
+    "load:series": "node test/load/series.cjs"
+  },
+  "engines": { "node": ">=22" }
+}
