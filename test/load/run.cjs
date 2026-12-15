@@ -162,4 +162,6 @@ child.on('close', code => {
   if (process.connected) process.disconnect();
 });
 }
-main().catch(error => { console.error(error.message); process.exitCode = 1; if (process.connected) process.disconnect(); });
+// Dashboard execution paused; original invocation retained for later restoration.
+// main().catch(error => { console.error(error.message); process.exitCode = 1; if (process.connected) process.disconnect(); });
+require('./dashboard-disabled.cjs');

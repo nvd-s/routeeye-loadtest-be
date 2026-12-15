@@ -3,6 +3,7 @@ const path = require('node:path');
 const { spawn } = require('node:child_process');
 const { build } = require('./model.cjs');
 const root = path.resolve(__dirname, '..');
+const record = process.argv.includes('--record');
 const users = Number(process.argv[2] || 50), seconds = Number(process.argv[3] || 125);
 build({ baseURL: 'https://dev-api.routeeye.io/api', deviceIds: [] }, users, seconds);
 const cli = path.resolve(root, '../../node_modules/artillery/bin/run');
@@ -18,6 +19,7 @@ process.on('SIGINT', () => { cancelled = true; child?.kill('SIGINT'); });
 process.on('SIGTERM', () => { cancelled = true; child?.kill('SIGTERM'); });
 process.on('exit', () => { if (ownsLock) { try { fs.unlinkSync(lock); } catch {} } });
 async function main() {
+  if (record && !process.env.ARTILLERY_CLOUD_API_KEY) throw new Error('Set ARTILLERY_CLOUD_API_KEY in this terminal before recording to Artillery Cloud.');
   if (!fs.existsSync(cli)) throw new Error('Run npm install first');
   fs.mkdirSync(path.dirname(lock), { recursive: true });
   if (fs.existsSync(lock)) {
@@ -37,7 +39,7 @@ async function main() {
   console.log(`Artillery: ${users} users, ${seconds}s per session. Results: ${directory}`);
   const log = fs.createWriteStream(path.join(directory, 'artillery.log'));
   const startedAt = new Date().toISOString();
-  const promise = run(process.execPath, [cli, 'run', '--output', path.join(directory, 'report.json'), path.join(directory, 'scenario.json')], {
+  const promise = run(process.execPath, [cli, 'run', ...(record ? ['--record', '--name', 'RouteEye dashboard 50-user test'] : []), '--output', path.join(directory, 'report.json'), path.join(directory, 'scenario.json')], {
     cwd: path.resolve(root, '../..'), stdio: ['ignore', 'pipe', 'pipe'],
     env: { ...process.env, ARTILLERY_DISABLE_TELEMETRY: 'true', ROUTEEYE_SESSION_FILE: sessionFile, ROUTEEYE_HOLD_SECONDS: String(seconds) },
   });
@@ -50,6 +52,8 @@ async function main() {
     const { report } = require('./report.cjs'); report(directory);
   }
   console.log(`Saved results: ${directory}`);
-  process.exitCode = cancelled ? 130 : code || 0;
+  process.exitCode = cancelled ? 130 : Number.isInteger(code) ? code : 1;
 }
-main().catch(error => { console.error(error.message); process.exitCode = 1; });
+// Dashboard execution paused; original invocation retained for later restoration.
+// main().catch(error => { console.error(error.message); process.exitCode = 1; });
+require('../dashboard-disabled.cjs');

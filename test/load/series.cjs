@@ -30,4 +30,6 @@ async function main() {
   if (await run('build-report.cjs') !== 0) throw new Error('Report generation failed');
   process.exitCode = codes.some(stage => stage.code !== 0) ? 1 : 0;
 }
-main().catch(error => { console.error(error.message); process.exitCode = 1; });
+// Dashboard execution paused; original invocation retained for later restoration.
+// main().catch(error => { console.error(error.message); process.exitCode = 1; });
+require('./dashboard-disabled.cjs');

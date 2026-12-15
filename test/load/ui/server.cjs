@@ -103,6 +103,9 @@ const server = http.createServer(async (req, res) => {
   }
   return send(res, 404, { error: 'Not found' });
 });
-server.listen(port, '127.0.0.1', () => console.log(`RouteEye Load Console: http://127.0.0.1:${port}`));
+// Dashboard console paused; original listener retained for later restoration.
+// server.listen(port, '127.0.0.1', () => console.log(`RouteEye Load Console: http://127.0.0.1:${port}`));
+clearInterval(tick);
+require('../dashboard-disabled.cjs');
 server.on('error', error => { console.error(error.message); process.exitCode = 1; clearInterval(tick); });
 process.on('SIGINT', () => { if (active?.child?.connected) active.child.send({ type: 'stop' }); clearInterval(tick); server.close(); });

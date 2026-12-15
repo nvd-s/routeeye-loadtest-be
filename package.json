@@ -2,12 +2,12 @@
   "name": "routeeye-loadtest-be",
   "version": "1.0.0",
   "private": true,
-  "description": "RouteEye dev dashboard load testing and local visual console",
+  "description": "RouteEye citizen API load testing; dashboard load tests preserved but disabled",
   "scripts": {
-    "load:ui": "node test/load/ui/server.cjs",
-    "load:run": "node test/load/run.cjs",
-    "load:analyze": "node test/load/analyze.cjs",
-    "load:series": "node test/load/series.cjs",
+    "load:ui": "node test/load/dashboard-disabled.cjs",
+    "load:run": "node test/load/dashboard-disabled.cjs",
+    "load:analyze": "node test/load/dashboard-disabled.cjs",
+    "load:series": "node test/load/dashboard-disabled.cjs",
     "e2e": "playwright test",
     "e2e:modules": "playwright test --grep @modules",
     "e2e:modules:ui": "playwright test --ui --grep @modules",
@@ -21,10 +21,31 @@
     "e2e:headed": "playwright test --headed",
     "e2e:report": "playwright show-report",
     "e2e:codegen": "playwright codegen --channel=chrome https://dev.routeeye.io/login",
-    "load:cloud": "node test/load/run.cjs 1 125 --cloud"
+    "load:cloud": "node test/load/dashboard-disabled.cjs",
+    "load:artillery": "node test/load/dashboard-disabled.cjs",
+    "load:artillery:check": "node test/load/dashboard-disabled.cjs",
+    "load:artillery:report": "node test/load/dashboard-disabled.cjs",
+    "load:artillery:cloud": "node test/load/dashboard-disabled.cjs",
+    "load:citizen": "node test/load/artillery/citizen/run.cjs",
+    "load:citizen:cloud": "node test/load/artillery/citizen/run.cjs 50 125 --record",
+    "load:citizen:seed": "node test/load/artillery/citizen/seed.cjs --create",
+    "load:citizen:check": "node --test test/load/artillery/citizen/*.test.cjs",
+    "load:citizen:report": "node test/load/artillery/citizen/report.cjs"
+  },
+  "_disabledDashboardScriptsNote": "Dashboard testing is disabled for now. Original npm commands are preserved below (JSON does not support comments); restore a command to scripts to re-enable it. No dashboard code or results were removed.",
+  "_disabledDashboardScripts": {
+    "load:ui": "node test/load/ui/server.cjs",
+    "load:run": "node test/load/run.cjs",
+    "load:analyze": "node test/load/analyze.cjs",
+    "load:series": "node test/load/series.cjs",
+    "load:cloud": "node test/load/run.cjs 1 125 --cloud",
+    "load:artillery": "node test/load/artillery/run.cjs",
+    "load:artillery:check": "node --test test/load/artillery/*.test.cjs && node test/load/artillery/smoke.cjs",
+    "load:artillery:report": "node test/load/artillery/report.cjs",
+    "load:artillery:cloud": "node test/load/artillery/run.cjs 50 125 --record"
   },
   "engines": {
-    "node": ">=22"
+    "node": ">=22.18.0"
   },
   "devDependencies": {
     "@playwright/test": "^1.66.0",
